@@ -1,0 +1,40 @@
+{
+  "info": {
+    "name": "TP2 Employee API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Créer un employé (POST)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Rayen\",\n  \"lastName\": \"Ben Ali\",\n  \"emailId\": \"rayen@mail.com\"\n}" },
+        "url": { "raw": "http://localhost:8080/api/employees", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "employees"] }
+      }
+    },
+    {
+      "name": "Lister les employés (GET)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8080/api/employees", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "employees"] }
+      }
+    },
+    {
+      "name": "Modifier un employé (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Rayen\",\n  \"lastName\": \"Trabelsi\",\n  \"emailId\": \"rayen.new@mail.com\"\n}" },
+        "url": { "raw": "http://localhost:8080/api/employees/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "employees", "1"] }
+      }
+    },
+    {
+      "name": "Supprimer un employé (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "http://localhost:8080/api/employees/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "employees", "1"] }
+      }
+    }
+  ]
+}

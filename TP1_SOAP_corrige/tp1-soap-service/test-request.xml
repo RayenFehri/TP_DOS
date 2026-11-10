@@ -1,0 +1,9 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:stu="http://www.exemple.org/student">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <stu:StudentDetailsRequest>
+      <stu:name>Sajal</stu:name>
+    </stu:StudentDetailsRequest>
+  </soapenv:Body>
+</soapenv:Envelope>

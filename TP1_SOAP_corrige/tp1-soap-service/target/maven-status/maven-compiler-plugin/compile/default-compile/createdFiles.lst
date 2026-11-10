@@ -1,0 +1,9 @@
+com/example/soap/student/StudentDetailsResponse.class
+com/example/soap/Config.class
+com/example/soap/SoapServiceApplication.class
+com/example/soap/student/Student.class
+com/example/soap/student/package-info.class
+com/example/soap/StudentEndpoint.class
+com/example/soap/student/ObjectFactory.class
+com/example/soap/student/StudentDetailsRequest.class
+com/example/soap/StudentRepository.class

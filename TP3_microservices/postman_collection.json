@@ -1,0 +1,17 @@
+{
+  "info": {
+    "name": "TP3 Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {"name": "Exchange USD -> INR", "request": {"method": "GET", "url": "http://localhost:8000/currency-exchange-sample/fromCurrency/USD/toCurrency/INR"}},
+    {"name": "Exchange EUR -> INR", "request": {"method": "GET", "url": "http://localhost:8000/currency-exchange-sample/fromCurrency/EUR/toCurrency/INR"}},
+    {"name": "Exchange XXX -> INR (404)", "request": {"method": "GET", "url": "http://localhost:8000/currency-exchange-sample/fromCurrency/XXX/toCurrency/INR"}},
+    {"name": "Creer un taux (POST)", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}],
+      "body": {"mode": "raw", "raw": "{\n  \"from\": \"GBP\",\n  \"to\": \"INR\",\n  \"conversionMultiple\": 100.5,\n  \"port\": 8000\n}"},
+      "url": "http://localhost:8000/currency-exchange-sample/exchange-values"}},
+    {"name": "Lister les taux (GET)", "request": {"method": "GET", "url": "http://localhost:8000/currency-exchange-sample/exchange-values"}},
+    {"name": "Conversion 10 USD -> INR", "request": {"method": "GET", "url": "http://localhost:8100/currency-conversion-sample/from/USD/to/INR/quantity/10"}},
+    {"name": "Health exchange", "request": {"method": "GET", "url": "http://localhost:8000/actuator/health"}}
+  ]
+}

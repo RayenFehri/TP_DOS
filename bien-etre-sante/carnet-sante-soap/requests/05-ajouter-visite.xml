@@ -1,0 +1,11 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:s="http://sante.idl.tn/">
+  <soapenv:Body>
+    <s:ajouterVisite>
+      <matricule>ING001</matricule>
+      <role>MEDECIN</role>
+      <type>CONTROLE</type>
+      <remarque>Visite fictive</remarque>
+      <aptitude>APTE</aptitude>
+    </s:ajouterVisite>
+  </soapenv:Body>
+</soapenv:Envelope>

@@ -1,0 +1,20 @@
+services:
+  carnet:
+    build: ./carnet-sante-soap
+    container_name: carnet-sante
+    environment:
+      CARNET_ADDRESS: http://carnet:8003/services/carnet
+    ports:
+      - "8003:8003"
+
+  bien-etre:
+    build: ./bien-etre-service
+    container_name: bien-etre
+    environment:
+      CARNET_MODE: reel
+      CARNET_URL: http://carnet:8003/services/carnet
+      JWT_SECRET: secret-de-demonstration-a-remplacer-0123456789
+    ports:
+      - "8002:8002"
+    depends_on:
+      - carnet

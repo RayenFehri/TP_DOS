@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workshop DOS · Bien-être et carnet de santé</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#0a0818;--fg:#f1eefc;--mu:#a9a3c9;--gl:rgba(255,255,255,.06);--ln:rgba(255,255,255,.13);--p:#8b6cff;--c:#22d3ee;--k:#ff6bd6;--a:#ffd166;--g:#4ade80;--r:#ff6b6b;color-scheme:dark}
+@media(prefers-color-scheme:light){:root{--bg:#f6f4ff;--fg:#1a1533;--mu:#5d5780;--gl:rgba(255,255,255,.8);--ln:rgba(60,40,140,.16);--p:#6a46f0;--c:#0891b2;--k:#d6278f;--a:#b7791f;--g:#15803d;--r:#d63b3b;color-scheme:light}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;padding-top:env(safe-area-inset-top,0)}
+h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4,.mono{font-family:"Space Grotesk",Inter,sans-serif}.mono{font-family:"JetBrains Mono",monospace}
+.blob{position:fixed;z-index:-1;filter:blur(90px);opacity:.33;border-radius:50%;width:46vmax;height:46vmax;animation:fl 18s ease-in-out infinite alternate}
+.b1{background:var(--p);top:-16vmax;left:-10vmax}.b2{background:var(--k);bottom:-18vmax;right:-12vmax;animation-delay:-8s}
+@keyframes fl{to{transform:translate(6vmax,5vmax) scale(1.15)}}
+.w{max-width:1080px;margin:auto;padding:0 18px}.sec{padding:60px 0 10px}
+.glass{background:var(--gl);border:1px solid var(--ln);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0);background:var(--gl);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--ln)}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding-block:9px;align-items:center}nav b{font-family:"Space Grotesk";margin-right:auto;white-space:nowrap}
+nav a{color:var(--mu);text-decoration:none;font-weight:500;font-size:.9rem;padding:6px 12px;border-radius:99px;white-space:nowrap}nav a:hover,nav a.on{background:var(--p);color:#fff}
+.hero{text-align:center;padding:76px 0 40px}.eb{font:600 .78rem "JetBrains Mono";letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+h1{font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.05;margin:14px 0;font-weight:700}
+.gt{background:linear-gradient(100deg,var(--c),var(--p) 45%,var(--k));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mu);max-width:640px;margin:0 auto}.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0}
+.st{padding:12px 20px;text-align:center}.st b{display:block;font:700 1.9rem "Space Grotesk";color:var(--a)}.st span{font-size:.8rem;color:var(--mu)}
+.btn{font:600 .92rem Inter,sans-serif;border:0;border-radius:99px;padding:11px 22px;cursor:pointer;color:#fff;background:linear-gradient(100deg,var(--p),var(--k));transition:transform .15s}.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn.g{background:var(--gl);color:var(--fg);border:1px solid var(--ln)}
+.tk{overflow:hidden;border-block:1px solid var(--ln);padding:10px 0;margin-top:22px;white-space:nowrap}.tk div{display:inline-block;animation:mq 28s linear infinite;color:var(--mu);font:500 .9rem "JetBrains Mono"}@keyframes mq{to{transform:translateX(-50%)}}
+h2{font-size:clamp(1.7rem,4.5vw,2.5rem);margin:6px 0 8px}.sub{color:var(--mu);margin-bottom:22px}
+.live{padding:20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.live .n{flex:1;min-width:220px}.live h3{font-size:1.25rem}
+.tm{font:700 2.4rem "JetBrains Mono";color:var(--a)}.bar{height:6px;border-radius:9px;background:var(--ln);overflow:hidden;margin-top:12px;width:100%}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--k));transition:width .4s}
+.tl{display:flex;flex-direction:column;gap:10px;position:relative}
+.sl{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:stretch;cursor:pointer}.sl .t{font:600 .95rem "JetBrains Mono";color:var(--mu);padding-top:16px;text-align:right}
+.sl .c{padding:14px 18px;display:flex;gap:14px;align-items:center;transition:.25s;border-left:4px solid var(--cl,var(--p))}.sl .c b{font-family:"Space Grotesk";font-size:1.05rem}.sl .c p{color:var(--mu);font-size:.88rem}
+.sl .e{font-size:1.7rem}.sl .m{margin-left:auto;font:500 .78rem "JetBrains Mono";color:var(--mu);white-space:nowrap}
+.sl.on .c{transform:scale(1.02);box-shadow:0 0 0 2px var(--cl,var(--p)),0 10px 40px -10px var(--cl,var(--p));background:color-mix(in srgb,var(--cl,var(--p)) 14%,var(--gl))}.sl.dn{opacity:.5}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.fc{perspective:1000px;height:340px;cursor:pointer;outline:0}.fi{position:relative;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}.fc.f .fi{transform:rotateY(180deg)}
+.fc:focus-visible .fi{outline:2px solid var(--c);border-radius:20px}
+.fs{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:22px;display:flex;flex-direction:column;gap:10px;border-radius:20px;border:1px solid var(--ln);overflow:hidden}
+.fs.fr{background:linear-gradient(160deg,color-mix(in srgb,var(--cl) 38%,var(--bg)),var(--gl))}.fs.bk{transform:rotateY(180deg);background:var(--bg);border-color:var(--cl);font-size:.88rem;color:var(--mu)}
+.fs .big{font-size:3rem}.fs h3{font-size:1.3rem;line-height:1.2}.fs .no{font:600 .75rem "JetBrains Mono";color:var(--cl);letter-spacing:.12em}
+.tg{display:inline-block;font:600 .74rem "JetBrains Mono";padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--cl) 22%,transparent);color:var(--fg);margin:0 5px 5px 0}.fs .hint{margin-top:auto;font-size:.78rem;color:var(--mu)}.bk b{color:var(--fg)}.bk .fa{border-left:3px solid var(--a);padding-left:10px;color:var(--fg)}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.two>.glass{padding:24px}
+.mood{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}.mood button{font-size:2rem;background:var(--gl);border:1px solid var(--ln);border-radius:16px;padding:6px 12px;cursor:pointer;transition:.2s}.mood button:hover{transform:translateY(-5px) scale(1.12)}
+.rb{display:flex;align-items:center;gap:8px;font-size:.85rem;margin:4px 0}.rb i{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--c),var(--k));width:0;transition:width .5s}
+.bz{display:grid;place-items:center;height:210px}.bz div{width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,var(--c),var(--p));display:grid;place-items:center;font:700 .9rem "Space Grotesk";color:#fff;transition:transform 4s ease-in-out;box-shadow:0 0 60px var(--c)}
+.qz{padding:26px;max-width:760px;margin:auto}.qb{display:flex;justify-content:space-between;font:600 .85rem "JetBrains Mono";color:var(--mu);margin-bottom:10px}.qq{font:700 1.35rem "Space Grotesk";margin:14px 0}
+.op{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 16px;border-radius:14px;border:1px solid var(--ln);background:var(--gl);color:var(--fg);font:500 .98rem Inter;cursor:pointer;transition:.15s}.op:hover:not(:disabled){border-color:var(--p);transform:translateX(4px)}
+.op.ok{background:color-mix(in srgb,var(--g) 25%,transparent);border-color:var(--g)}.op.ko{background:color-mix(in srgb,var(--r) 22%,transparent);border-color:var(--r)}.ex{margin-top:12px;color:var(--mu);font-size:.9rem}
+.big2{font:700 3.4rem "Space Grotesk";color:var(--a);text-align:center}
+footer{text-align:center;color:var(--mu);padding:50px 18px 90px;font-size:.88rem}
+.rx{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0));display:flex;gap:6px;z-index:30;padding:6px 8px;border-radius:99px}.rx button{font-size:1.4rem;background:0;border:0;cursor:pointer;transition:transform .15s}.rx button:hover{transform:scale(1.3)}
+.fx{position:fixed;bottom:60px;font-size:2rem;pointer-events:none;z-index:40;animation:up 1.8s ease-out forwards}@keyframes up{to{transform:translateY(-70vh) rotate(25deg);opacity:0}}
+.cf{position:fixed;top:-20px;width:9px;height:14px;z-index:50;pointer-events:none;animation:dr 2.6s ease-in forwards}@keyframes dr{to{transform:translateY(105vh) rotate(720deg)}}
+@media(max-width:560px){.sl{grid-template-columns:48px 1fr}.sl .m{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<nav><div class="w"><b>🌿 Workshop DOS</b><a href="#programme">Programme</a><a href="#ateliers">Ateliers</a><a href="#bienetre">Pause bien-être</a><a href="#quiz">Quiz live</a></div></nav>
+
+<header class="hero w" id="home">
+<span class="eb">Workshop en ligne · 3 IDL · Module DOS · AU 26/27</span>
+<h1>Prendre soin de l’ingénieur,<br><span class="gt">sans exposer ses données</span></h1>
+<p class="lead">4 ateliers pour construire un service de bien-être et de carnet de santé en microservices : SOAP, REST, GraphQL, gRPC et événements. Avec une pause respiration et un quiz en direct.</p>
+<div class="stats"><div class="glass st"><b>4</b><span>ateliers</span></div><div class="glass st"><b>8</b><span>microservices</span></div><div class="glass st"><b>7</b><span>technologies</span></div><div class="glass st"><b>100 %</b><span>données fictives</span></div></div>
+<a class="btn" href="#programme">Voir le programme ↓</a>
+<div class="tk"><div id="tk"></div></div>
+</header>
+
+<main class="w">
+<section class="sec" id="programme"><span class="eb">Programme</span><h2>Une matinée, 4 ateliers</h2><p class="sub">Cliquez sur un créneau, ou lancez le mode live pour présenter avec un minuteur.</p>
+<div class="glass live"><div class="n"><span class="eb" id="ls">Mode live</span><h3 id="ln">Prêt à démarrer</h3><p class="sub" id="ld" style="margin:2px 0 0">Appuyez sur Démarrer pour lancer le premier créneau.</p></div><div class="tm" id="tm">--:--</div>
+<div class="n" style="flex:none;display:flex;gap:8px;flex-wrap:wrap"><button class="btn g" id="pv" aria-label="Créneau précédent">◀</button><button class="btn" id="go">▶ Démarrer</button><button class="btn g" id="nx" aria-label="Créneau suivant">▶▶</button></div><div class="bar"><i id="pb"></i></div></div>
+<div class="tl" id="tl"></div></section>
+
+<section class="sec" id="ateliers"><span class="eb">Magazine des ateliers</span><h2>4 ateliers, 4 ambiances</h2><p class="sub">Retournez chaque carte : résumé, mots-clés et information à retenir.</p><div class="grid" id="at"></div></section>
+
+<section class="sec" id="bienetre"><span class="eb">Coin bien-être</span><h2>Et nous, comment on va ?</h2><p class="sub">Un projet sur le bien-être doit commencer par le nôtre. Démo locale : rien n’est envoyé.</p>
+<div class="two"><div class="glass"><h3>Check-in humeur</h3><p class="sub" style="margin:4px 0 0">Votre énergie du moment ?</p><div class="mood" id="md"></div><div id="rs"></div><p class="ex" id="tp"></p></div>
+<div class="glass"><h3>Pause respiration</h3><p class="sub" style="margin:4px 0 0">Cohérence cardiaque : 4 s, 4 s, 4 s.</p><div class="bz"><div id="bc">Prêt</div></div><button class="btn" id="bb">Commencer</button></div></div></section>
+
+<section class="sec" id="quiz"><span class="eb">Quiz live</span><h2>Testez vos réflexes microservices</h2><p class="sub">6 questions, 15 secondes chacune. Réponse rapide et série de bonnes réponses donnent des bonus.</p><div class="glass qz" id="qz"></div></section>
+</main>
+<footer>Présenté par <b>Rayen Fehri</b> et <b>Chadha Ammar</b> · Encadrante : Dr. Amen BIDANI<br>ISI · Module Développement Orienté Service · données fictives, aucun diagnostic ni décision médicale</footer>
+<div class="glass rx" aria-label="Réactions"><button data-r="👏" aria-label="Applaudir">👏</button><button data-r="🔥" aria-label="Feu">🔥</button><button data-r="💡" aria-label="Idée">💡</button><button data-r="🤯" aria-label="Wow">🤯</button></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S=[['09:00',15,'👋','Accueil et check-in humeur','Installation, test micro, humeur du jour.','--c','#bienetre'],
+['09:15',10,'🎤','Mot d’ouverture','Dr. Amen BIDANI · cadre du module DOS et du Projet B.','--p'],
+['09:25',20,'🧩','Cadrage et architecture','Cahier des charges, 8 microservices, données fictives.','--p'],
+['09:45',30,'🔐','Atelier 1 · Identité et bien-être','OAuth2, JWT et API REST avec FastAPI.','--c','#ateliers',0],
+['10:15',30,'🩺','Atelier 2 · Carnet de santé sécurisé','SOAP, WSDL, Fault et consentement.','--a','#ateliers',1],
+['10:45',15,'🧘','Pause bien-être','Respiration guidée, café, étirements.','--g','#bienetre'],
+['11:00',30,'📅','Atelier 3 · Rendez-vous et charge','GraphQL pour les rendez-vous, gRPC pour la charge.','--k','#ateliers',2],
+['11:30',30,'⚡','Atelier 4 · Événements, soutien, audit','RabbitMQ, WebSocket, Kafka et Docker Compose.','--g','#ateliers',3],
+['12:00',20,'🏆','Quiz live','Score, séries et bonus de rapidité.','--a','#quiz'],
+['12:20',10,'🎉','Mots de la fin et clôture','Bilan, questions, prochaines étapes.','--k']];
+const AT=[['🔐','Identité et bien-être','--c',['OAuth2 · JWT','REST · FastAPI'],'Poser la base sécurisée : un jeton signé identifie l’utilisateur, puis une API REST recueille l’humeur de chacun.','Un JWT est signé, pas chiffré : son contenu se lit en clair. Jamais de donnée de santé dedans.'],
+['🩺','Carnet de santé sécurisé','--a',['SOAP · WSDL','JAX-WS · Java'],'Un contrat WSDL strict, des erreurs standard (Fault) et un accès conditionné au consentement de l’employé.','Une erreur SOAP utilise un élément Fault standardisé, lisible par n’importe quel client.'],
+['📅','Rendez-vous et charge','--k',['GraphQL','gRPC · Protobuf'],'Deux styles face à face : GraphQL laisse le client choisir ses champs, gRPC accélère les appels internes.','gRPC propose 4 modes (dont le streaming bidirectionnel) mais n’est pas appelable tel quel depuis un navigateur.'],
+['⚡','Événements, soutien, audit','--g',['RabbitMQ','WebSocket · Kafka'],'Alertes asynchrones, salon de soutien en direct et journal d’audit rejouable, le tout lancé avec Docker Compose.','Kafka conserve les messages après lecture : un nouvel auditeur peut rejouer tout l’historique.']];
+const Q=[['Pourquoi ne met-on pas de donnée de santé dans un JWT ?',['Il est trop lourd','Il est signé mais lisible par tous','Il expire trop vite','Il ne supporte pas le JSON'],1,'Le contenu d’un JWT est simplement encodé en base64 : la signature garantit l’intégrité, pas la confidentialité.'],
+['Quel élément SOAP standardise les erreurs ?',['Header','Envelope','Fault','Binding'],2,'Le Fault porte code et message, et notre ErreurSante précise ACCES_REFUSE, INTROUVABLE ou PARAMETRE_INVALIDE.'],
+['Quel est l’atout principal de GraphQL ?',['Le client choisit les champs','Il est binaire','Il remplace HTTP','Il évite l’authentification'],0,'Un seul endpoint, et le client demande exactement les champs voulus, sans sur-chargement.'],
+['gRPC repose sur…',['SOAP et XML','HTTP/2 et Protobuf','WebSocket et JSON','FTP et CSV'],1,'Protobuf est un format binaire compact, et le code client est généré depuis le fichier .proto.'],
+['Pourquoi Kafka pour l’audit ?',['Il chiffre les données','Il remplace la base','Journal ordonné et rejouable','Il envoie des SMS'],2,'Un journal d’événements conservé est idéal pour tracer qui a consulté quoi.'],
+['Pourquoi masquer les indicateurs RH sous 3 employés ?',['Pour économiser la mémoire','Pour protéger l’anonymat','Pour accélérer la requête','Pour éviter un 404'],1,'Avec un groupe trop petit, on pourrait deviner la réponse d’une personne : on agrège ou on masque.']];
+// ticker
+$('#tk').innerHTML=('OAuth2 · JWT · FastAPI · SOAP · WSDL · GraphQL · gRPC · RabbitMQ · WebSocket · Kafka · Docker · '.repeat(4)).repeat(2);
+// programme
+$('#tl').innerHTML=S.map((s,i)=>`<div class="sl" data-i="${i}"><div class="t">${s[0]}</div><div class="glass c" style="--cl:var(${s[5]})"><span class="e">${s[2]}</span><div><b>${s[3]}</b><p>${s[4]}</p></div><span class="m">${s[1]} min</span></div></div>`).join('');
+// ateliers
+$('#at').innerHTML=AT.map((a,i)=>`<div class="fc" tabindex="0" role="button" aria-label="Retourner la carte Atelier ${i+1}" style="--cl:var(${a[2]})"><div class="fi"><div class="fs fr"><span class="big">${a[0]}</span><span class="no">ATELIER ${i+1}</span><h3>${a[1]}</h3><div>${a[3].map(t=>`<span class="tg">${t}</span>`).join('')}</div><span class="hint">Cliquer pour retourner ↻</span></div><div class="fs bk"><span class="no">RÉSUMÉ</span><p>${a[4]}</p><span class="no">À SAVOIR</span><p class="fa">${a[5]}</p></div></div></div>`).join('');
+$$('.fc').forEach(c=>{c.onclick=()=>c.classList.toggle('f');c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}}});
+// mode live
+let li=-1,left=0,tid=null,run=false;
+const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+function setLive(i){li=Math.max(0,Math.min(S.length-1,i));const s=S[li];left=s[1]*60;$('#ls').textContent=`Créneau ${li+1} / ${S.length} · ${s[0]}`;$('#ln').textContent=s[2]+' '+s[3];$('#ld').textContent=s[4];$('#tm').textContent=fmt(left);$('#pb').style.width=((li+1)/S.length*100)+'%';
+$$('.sl').forEach((e,k)=>{e.classList.toggle('on',k===li);e.classList.toggle('dn',k<li)});$$('.sl')[li].scrollIntoView({block:'center',behavior:'smooth'});
+if(s[7]!==undefined)$$('.fc').forEach((c,k)=>c.classList.toggle('f',k===s[7]));start()}
+function start(){clearInterval(tid);run=true;$('#go').textContent='⏸ Pause';tid=setInterval(()=>{if(left>0){left--;$('#tm').textContent=fmt(left)}else{$('#tm').textContent='00:00';clearInterval(tid)}},1000)}
+$('#go').onclick=()=>{if(li<0)return setLive(0);if(run){clearInterval(tid);run=false;$('#go').textContent='▶ Reprendre'}else start()};
+$('#nx').onclick=()=>setLive(li+1);$('#pv').onclick=()=>setLive(li-1);
+$$('.sl').forEach(e=>e.onclick=()=>{const s=S[+e.dataset.i];setLive(+e.dataset.i);if(s[6])setTimeout(()=>document.querySelector(s[6]).scrollIntoView({behavior:'smooth'}),700)});
+// humeur
+const E=['😫','😕','😐','🙂','🤩'],L=['Épuisé','Bof','Neutre','Bien','Au top'],V=[0,0,0,0,0],TP=['Respirez et buvez de l’eau : on commence doucement.','Une petite pause fera du bien tout à l’heure.','Vous êtes là, c’est déjà bien.','Belle énergie, partagez-la !','Super ! Gardez cette énergie pour le quiz.'];
+$('#md').innerHTML=E.map((e,i)=>`<button data-m="${i}" aria-label="${L[i]}">${e}</button>`).join('');
+function rs(){const t=Math.max(1,V.reduce((a,b)=>a+b,0));$('#rs').innerHTML=E.map((e,i)=>`<div class="rb"><span>${e}</span><i style="width:${V[i]/t*100*.7}%"></i><span>${V[i]}</span></div>`).join('')}rs();
+$$('[data-m]').forEach(b=>b.onclick=()=>{const i=+b.dataset.m;V[i]++;rs();$('#tp').textContent=TP[i]});
+// respiration
+let bt=null,bp=0;const bc=$('#bc'),ph=['Inspirez','Bloquez','Expirez'];
+function bstep(){bc.textContent=ph[bp%3];bc.style.transform=bp%3===0?'scale(2.3)':bp%3===1?'scale(2.3)':'scale(1)';bp++}
+$('#bb').onclick=function(){if(bt){clearInterval(bt);bt=null;bc.textContent='Prêt';bc.style.transform='scale(1)';this.textContent='Commencer'}else{bp=0;bstep();bt=setInterval(bstep,4000);this.textContent='Arrêter'}};
+// confetti + réactions
+function conf(n=70){const c=['#8b6cff','#22d3ee','#ff6bd6','#ffd166','#4ade80'];for(let i=0;i<n;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}vw;background:${c[i%5]};animation-delay:${Math.random()*.6}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),3500)}}
+$$('[data-r]').forEach(b=>b.onclick=()=>{const e=document.createElement('span');e.className='fx';e.textContent=b.dataset.r;e.style.right=(20+Math.random()*90)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1900)});
+// quiz
+let qi=0,sc=0,st=0,qt=null,tl=15;
+function qs(){clearInterval(qt);if(qi>=Q.length)return qe();tl=15;const q=Q[qi];$('#qz').innerHTML=`<div class="qb"><span>Question ${qi+1} / ${Q.length}</span><span>🔥 série ${st}</span><span>⭐ ${sc} pts</span></div><div class="bar" style="margin:0 0 6px"><i id="qt" style="width:100%;transition:width .1s linear"></i></div><div class="qq">${q[0]}</div>${q[1].map((o,i)=>`<button class="op" data-o="${i}">${o}</button>`).join('')}<div class="ex" id="qx"></div>`;
+$$('.op').forEach(b=>b.onclick=()=>ans(+b.dataset.o));qt=setInterval(()=>{tl-=.1;$('#qt').style.width=Math.max(0,tl/15*100)+'%';if(tl<=0)ans(-1)},100)}
+function ans(o){clearInterval(qt);const q=Q[qi],ok=o===q[2];if(ok){st++;sc+=100+Math.round(tl/15*50)+Math.min(st-1,4)*10}else st=0;
+$$('.op').forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add('ok');else if(i===o)b.classList.add('ko')});
+$('#qx').innerHTML=(ok?'✅ Bravo ! ':o<0?'⏱ Temps écoulé. ':'❌ Pas tout à fait. ')+q[3]+'<br><br><button class="btn" id="nq">'+(qi<Q.length-1?'Question suivante ▶':'Voir mon score 🏆')+'</button>';$('#nq').onclick=()=>{qi++;qs()}}
+function qe(){const mx=Q.length*150+140,p=sc/mx;conf();$('#qz').innerHTML=`<div class="big2">${sc} pts</div><p class="qq" style="text-align:center">${p>.7?'Expert microservices 🏆':p>.45?'Bon réflexe 👍':'On refait un atelier 😄'}</p><p class="ex" style="text-align:center">Score maximum possible : ${mx} points.</p><p style="text-align:center;margin-top:16px"><button class="btn" id="rq">Rejouer ↻</button></p>`;$('#rq').onclick=()=>{qi=0;sc=0;st=0;intro()}}
+function intro(){$('#qz').innerHTML=`<p class="qq" style="text-align:center">Prêt·e ? 6 questions, 15 secondes chacune.</p><p style="text-align:center"><button class="btn" id="sq">Lancer le quiz ▶</button></p>`;$('#sq').onclick=qs}intro();
+// scrollspy
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});$$('section').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
